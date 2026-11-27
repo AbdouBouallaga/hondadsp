@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Apktool & build artifacts
+hondadsp_src/build/
+hondadsp_src/dist/
+jadx_out/
+out/
+*_unsigned.apk
+*.keystore
+*.jks

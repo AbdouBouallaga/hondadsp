@@ -1,0 +1,1158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ff0f1419"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="18.0dp"
+        android:paddingTop="12.0dp"
+        android:paddingEnd="18.0dp"
+        android:paddingBottom="12.0dp">
+
+        <!-- TOP CARD: Master Volume + Presets + Save Default -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12.0dp"
+            app:cardBackgroundColor="#ff1a2029"
+            app:cardCornerRadius="22.0dp"
+            app:cardElevation="0.0dp"
+            app:strokeColor="#ff2a3441"
+            app:strokeWidth="1.0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16.0dp"
+                android:paddingTop="12.0dp"
+                android:paddingEnd="16.0dp"
+                android:paddingBottom="12.0dp">
+
+                <!-- Header Row: Volume Badge | Presets + Save Default | GPS Speed -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="8.0dp">
+
+                    <!-- Volume Readout -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/volume2"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="15.0sp" />
+
+                        <TextView
+                            android:id="@id/vol2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6.0dp"
+                            android:text="35"
+                            android:textColor="#ff7cc4fa"
+                            android:textSize="24.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Centered Presets + Save Default Pills -->
+                    <LinearLayout
+                        android:layout_width="0.0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.0"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingStart="10.0dp"
+                        android:paddingEnd="10.0dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="34.0dp"
+                            android:layout_marginEnd="6.0dp"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:paddingStart="12.0dp"
+                            android:paddingEnd="12.0dp"
+                            android:tag="preset:default"
+                            android:text="My Default"
+                            android:textAllCaps="false"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="12.0sp"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="17.0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="34.0dp"
+                            android:layout_marginEnd="6.0dp"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:paddingStart="12.0dp"
+                            android:paddingEnd="12.0dp"
+                            android:tag="preset:bass"
+                            android:text="Bass Boost"
+                            android:textAllCaps="false"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="12.0sp"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="17.0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="34.0dp"
+                            android:layout_marginEnd="6.0dp"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:paddingStart="12.0dp"
+                            android:paddingEnd="12.0dp"
+                            android:tag="preset:vocal"
+                            android:text="Vocal"
+                            android:textAllCaps="false"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="12.0sp"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="17.0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="34.0dp"
+                            android:layout_marginEnd="8.0dp"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:paddingStart="12.0dp"
+                            android:paddingEnd="12.0dp"
+                            android:tag="preset:flat"
+                            android:text="Flat"
+                            android:textAllCaps="false"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="12.0sp"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="17.0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="34.0dp"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:paddingStart="14.0dp"
+                            android:paddingEnd="14.0dp"
+                            android:tag="save_default"
+                            android:text="Save Default"
+                            android:textAllCaps="false"
+                            android:textColor="#ff003351"
+                            android:textSize="12.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff7cc4fa"
+                            app:cornerRadius="17.0dp" />
+                    </LinearLayout>
+
+                    <!-- GPS Speed Readout -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/gps_speed"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="14.0sp" />
+
+                        <TextView
+                            android:id="@id/currentSpeedID"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5.0dp"
+                            android:text="0"
+                            android:textColor="#ffe6edf5"
+                            android:textSize="16.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Master Volume Slider Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="44.0dp"
+                        android:layout_height="38.0dp"
+                        android:gravity="center"
+                        android:insetTop="0.0dp"
+                        android:insetBottom="0.0dp"
+                        android:minWidth="0.0dp"
+                        android:minHeight="0.0dp"
+                        android:onClick="onStepClick"
+                        android:padding="0.0dp"
+                        android:tag="vol:-1"
+                        android:text="-"
+                        android:textColor="#ffd6e9ff"
+                        android:textSize="20.0sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#ff243244"
+                        app:cornerRadius="19.0dp" />
+
+                    <SeekBar
+                        android:id="@id/volumeSeekbar"
+                        android:layout_width="0.0dp"
+                        android:layout_height="36.0dp"
+                        android:layout_marginStart="10.0dp"
+                        android:layout_marginEnd="10.0dp"
+                        android:layout_weight="1.0"
+                        android:max="40"
+                        android:min="0"
+                        android:progress="35"
+                        android:progressBackgroundTint="#ff334155"
+                        android:progressTint="#ff7cc4fa"
+                        android:thumbTint="#ff7cc4fa" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="44.0dp"
+                        android:layout_height="38.0dp"
+                        android:gravity="center"
+                        android:insetTop="0.0dp"
+                        android:insetBottom="0.0dp"
+                        android:minWidth="0.0dp"
+                        android:minHeight="0.0dp"
+                        android:onClick="onStepClick"
+                        android:padding="0.0dp"
+                        android:tag="vol:1"
+                        android:text="+"
+                        android:textColor="#ffd6e9ff"
+                        android:textSize="20.0sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#ff243244"
+                        app:cornerRadius="19.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- MAIN 2-COLUMN BODY -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <!-- LEFT CARD: Equalizer & Stage -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0.0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12.0dp"
+                android:layout_weight="1.35"
+                app:cardBackgroundColor="#ff1a2029"
+                app:cardCornerRadius="22.0dp"
+                app:cardElevation="0.0dp"
+                app:strokeColor="#ff2a3441"
+                app:strokeWidth="1.0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16.0dp"
+                    android:paddingTop="12.0dp"
+                    android:paddingEnd="16.0dp"
+                    android:paddingBottom="12.0dp">
+
+                    <!-- Bass -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView6"
+                            android:layout_width="0.0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.0"
+                            android:text="@string/bass"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp" />
+
+                        <TextView
+                            android:id="@id/progressBasy"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="#ff7cc4fa"
+                            android:textSize="14.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingBottom="6.0dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="bass:-1"
+                            android:text="-"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+
+                        <SeekBar
+                            android:id="@id/seekBasy"
+                            android:layout_width="0.0dp"
+                            android:layout_height="30.0dp"
+                            android:layout_marginStart="8.0dp"
+                            android:layout_marginEnd="8.0dp"
+                            android:layout_weight="1.0"
+                            android:max="6"
+                            android:min="-6"
+                            android:progress="0"
+                            android:progressBackgroundTint="#ff334155"
+                            android:progressTint="#ff7cc4fa"
+                            android:thumbTint="#ff7cc4fa" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="bass:1"
+                            android:text="+"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+                    </LinearLayout>
+
+                    <!-- Treble -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView7"
+                            android:layout_width="0.0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.0"
+                            android:text="@string/treble"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp" />
+
+                        <TextView
+                            android:id="@id/progressTreble"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-1"
+                            android:textColor="#ff7cc4fa"
+                            android:textSize="14.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingBottom="6.0dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="treble:-1"
+                            android:text="-"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+
+                        <SeekBar
+                            android:id="@id/seekTreble"
+                            android:layout_width="0.0dp"
+                            android:layout_height="30.0dp"
+                            android:layout_marginStart="8.0dp"
+                            android:layout_marginEnd="8.0dp"
+                            android:layout_weight="1.0"
+                            android:max="6"
+                            android:min="-6"
+                            android:progress="-1"
+                            android:progressBackgroundTint="#ff334155"
+                            android:progressTint="#ff7cc4fa"
+                            android:thumbTint="#ff7cc4fa" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="treble:1"
+                            android:text="+"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+                    </LinearLayout>
+
+                    <!-- Center -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView8"
+                            android:layout_width="0.0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.0"
+                            android:text="@string/center"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp" />
+
+                        <TextView
+                            android:id="@id/progressCenter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4"
+                            android:textColor="#ff7cc4fa"
+                            android:textSize="14.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingBottom="6.0dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="center:-1"
+                            android:text="-"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+
+                        <SeekBar
+                            android:id="@id/seekCenter"
+                            android:layout_width="0.0dp"
+                            android:layout_height="30.0dp"
+                            android:layout_marginStart="8.0dp"
+                            android:layout_marginEnd="8.0dp"
+                            android:layout_weight="1.0"
+                            android:max="6"
+                            android:min="-6"
+                            android:progress="4"
+                            android:progressBackgroundTint="#ff334155"
+                            android:progressTint="#ff7cc4fa"
+                            android:thumbTint="#ff7cc4fa" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="center:1"
+                            android:text="+"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+                    </LinearLayout>
+
+                    <!-- Subwoofer -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView9"
+                            android:layout_width="0.0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.0"
+                            android:text="@string/subwoffer"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp" />
+
+                        <TextView
+                            android:id="@id/progressSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4"
+                            android:textColor="#ff7cc4fa"
+                            android:textSize="14.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingBottom="6.0dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="sub:-1"
+                            android:text="-"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+
+                        <SeekBar
+                            android:id="@id/seekSub"
+                            android:layout_width="0.0dp"
+                            android:layout_height="30.0dp"
+                            android:layout_marginStart="8.0dp"
+                            android:layout_marginEnd="8.0dp"
+                            android:layout_weight="1.0"
+                            android:max="6"
+                            android:min="-6"
+                            android:progress="4"
+                            android:progressBackgroundTint="#ff334155"
+                            android:progressTint="#ff7cc4fa"
+                            android:thumbTint="#ff7cc4fa" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="sub:1"
+                            android:text="+"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+                    </LinearLayout>
+
+                    <!-- Balance -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView12"
+                            android:layout_width="0.0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.0"
+                            android:text="@string/balans"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp" />
+
+                        <TextView
+                            android:id="@id/Balans"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="#ff7cc4fa"
+                            android:textSize="14.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingBottom="6.0dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="bal:-1"
+                            android:text="-"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+
+                        <TextView
+                            android:id="@id/textView15"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8.0dp"
+                            android:text="@string/l"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp"
+                            android:textStyle="bold" />
+
+                        <SeekBar
+                            android:id="@id/seekBalans"
+                            android:layout_width="0.0dp"
+                            android:layout_height="30.0dp"
+                            android:layout_marginStart="4.0dp"
+                            android:layout_marginEnd="4.0dp"
+                            android:layout_weight="1.0"
+                            android:max="9"
+                            android:min="-9"
+                            android:progress="0"
+                            android:progressBackgroundTint="#ff334155"
+                            android:progressTint="#ff7cc4fa"
+                            android:thumbTint="#ff7cc4fa" />
+
+                        <TextView
+                            android:id="@id/textView14"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8.0dp"
+                            android:text="@string/r"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="bal:1"
+                            android:text="+"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+                    </LinearLayout>
+
+                    <!-- Fader -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@id/textView13"
+                            android:layout_width="0.0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.0"
+                            android:text="@string/fader"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp" />
+
+                        <TextView
+                            android:id="@id/Fader"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-1"
+                            android:textColor="#ff7cc4fa"
+                            android:textSize="14.0sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="fader:-1"
+                            android:text="-"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+
+                        <TextView
+                            android:id="@id/textView17"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8.0dp"
+                            android:text="@string/r"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp"
+                            android:textStyle="bold" />
+
+                        <SeekBar
+                            android:id="@id/seekFader"
+                            android:layout_width="0.0dp"
+                            android:layout_height="30.0dp"
+                            android:layout_marginStart="4.0dp"
+                            android:layout_marginEnd="4.0dp"
+                            android:layout_weight="1.0"
+                            android:max="9"
+                            android:min="-9"
+                            android:progress="-1"
+                            android:progressBackgroundTint="#ff334155"
+                            android:progressTint="#ff7cc4fa"
+                            android:thumbTint="#ff7cc4fa" />
+
+                        <TextView
+                            android:id="@id/textView16"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8.0dp"
+                            android:text="@string/f"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="13.0sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="40.0dp"
+                            android:layout_height="32.0dp"
+                            android:gravity="center"
+                            android:insetTop="0.0dp"
+                            android:insetBottom="0.0dp"
+                            android:minWidth="0.0dp"
+                            android:minHeight="0.0dp"
+                            android:onClick="onStepClick"
+                            android:padding="0.0dp"
+                            android:tag="fader:1"
+                            android:text="+"
+                            android:textColor="#ffd6e9ff"
+                            android:textSize="17.0sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#ff243244"
+                            app:cornerRadius="16.0dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- RIGHT COLUMN: 2 Stacked Material 3 Cards -->
+            <LinearLayout
+                android:layout_width="0.0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.0"
+                android:orientation="vertical">
+
+                <!-- RIGHT CARD 1: Service, Status & SVC -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12.0dp"
+                    app:cardBackgroundColor="#ff1a2029"
+                    app:cardCornerRadius="22.0dp"
+                    app:cardElevation="0.0dp"
+                    app:strokeColor="#ff2a3441"
+                    app:strokeWidth="1.0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14.0dp">
+
+                        <!-- Start & Stop Service Pill Buttons -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@id/btnStartService"
+                                android:layout_width="0.0dp"
+                                android:layout_height="40.0dp"
+                                android:layout_marginEnd="6.0dp"
+                                android:layout_weight="1.0"
+                                android:insetTop="0.0dp"
+                                android:insetBottom="0.0dp"
+                                android:text="@string/start_service"
+                                android:textAllCaps="false"
+                                android:textColor="#ff8ce0b0"
+                                android:textSize="13.0sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="#ff1b3b2b"
+                                app:cornerRadius="20.0dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@id/btnStopService"
+                                android:layout_width="0.0dp"
+                                android:layout_height="40.0dp"
+                                android:layout_marginStart="6.0dp"
+                                android:layout_weight="1.0"
+                                android:insetTop="0.0dp"
+                                android:insetBottom="0.0dp"
+                                android:text="@string/stop_service"
+                                android:textAllCaps="false"
+                                android:textColor="#ffffb4ab"
+                                android:textSize="13.0sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="#ff4a252b"
+                                app:cornerRadius="20.0dp" />
+                        </LinearLayout>
+
+                        <!-- Compact Status Strip: CRC + Amp -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12.0dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@id/imageCrc"
+                                android:layout_width="18.0dp"
+                                android:layout_height="18.0dp"
+                                android:contentDescription="@string/crc"
+                                app:srcCompat="@android:drawable/presence_online" />
+
+                            <TextView
+                                android:id="@id/textView3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6.0dp"
+                                android:text="@string/crc"
+                                android:textColor="#ff9aa7b8"
+                                android:textSize="13.0sp" />
+
+                            <TextView
+                                android:id="@id/textRec"
+                                android:layout_width="0.0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6.0dp"
+                                android:layout_weight="1.0"
+                                android:text="--"
+                                android:textColor="#ffe6edf5"
+                                android:textSize="13.0sp" />
+
+                            <ImageView
+                                android:id="@id/imageAns"
+                                android:layout_width="18.0dp"
+                                android:layout_height="18.0dp"
+                                android:contentDescription="@string/amp_answer"
+                                app:srcCompat="@android:drawable/presence_online" />
+
+                            <TextView
+                                android:id="@id/textView4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6.0dp"
+                                android:text="@string/amp"
+                                android:textColor="#ff9aa7b8"
+                                android:textSize="13.0sp" />
+
+                            <TextView
+                                android:id="@id/ampErrors"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6.0dp"
+                                android:text="0"
+                                android:textColor="#ffe6edf5"
+                                android:textSize="13.0sp" />
+                        </LinearLayout>
+
+                        <!-- Divider -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1.0dp"
+                            android:layout_marginTop="10.0dp"
+                            android:layout_marginBottom="10.0dp"
+                            android:background="#ff2a3441" />
+
+                        <!-- SVC Horizontal Section -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@id/textView10"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="SVC (Speed Volume):"
+                                android:textColor="#ff9aa7b8"
+                                android:textSize="13.0sp" />
+
+                            <TextView
+                                android:id="@id/svcTx"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6.0dp"
+                                android:text="Low"
+                                android:textColor="#ff7cc4fa"
+                                android:textSize="13.0sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <RadioGroup
+                            android:id="@id/radioGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4.0dp"
+                            android:orientation="horizontal">
+
+                            <RadioButton
+                                android:id="@id/SvcOff"
+                                android:layout_width="0.0dp"
+                                android:layout_height="34.0dp"
+                                android:layout_weight="1.0"
+                                android:buttonTint="#ff7cc4fa"
+                                android:text="@string/off"
+                                android:textColor="#ffe6edf5"
+                                android:textSize="12.0sp" />
+
+                            <RadioButton
+                                android:id="@id/SvcLow"
+                                android:layout_width="0.0dp"
+                                android:layout_height="34.0dp"
+                                android:layout_weight="1.0"
+                                android:buttonTint="#ff7cc4fa"
+                                android:text="@string/low"
+                                android:textColor="#ffe6edf5"
+                                android:textSize="12.0sp" />
+
+                            <RadioButton
+                                android:id="@id/SvcMid"
+                                android:layout_width="0.0dp"
+                                android:layout_height="34.0dp"
+                                android:layout_weight="1.0"
+                                android:buttonTint="#ff7cc4fa"
+                                android:text="@string/mid"
+                                android:textColor="#ffe6edf5"
+                                android:textSize="12.0sp" />
+
+                            <RadioButton
+                                android:id="@id/SvcHigh"
+                                android:layout_width="0.0dp"
+                                android:layout_height="34.0dp"
+                                android:layout_weight="1.0"
+                                android:buttonTint="#ff7cc4fa"
+                                android:text="@string/high"
+                                android:textColor="#ffe6edf5"
+                                android:textSize="12.0sp" />
+                        </RadioGroup>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- RIGHT CARD 2: Source Switches & Test Speed Simulator -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="#ff1a2029"
+                    app:cardCornerRadius="22.0dp"
+                    app:cardElevation="0.0dp"
+                    app:strokeColor="#ff2a3441"
+                    app:strokeWidth="1.0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14.0dp">
+
+                        <Switch
+                            android:id="@id/volApp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:showText="true"
+                            android:text="@string/app_sys_volume"
+                            android:textColor="#ffe6edf5"
+                            android:textOff="@string/app"
+                            android:textOn="@string/sys"
+                            android:textSize="14.0sp"
+                            android:thumbTint="#ff7cc4fa"
+                            android:trackTint="#ff334155" />
+
+                        <Switch
+                            android:id="@id/speedGPS"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10.0dp"
+                            android:showText="true"
+                            android:text="@string/test_gps_speed"
+                            android:textColor="#ffe6edf5"
+                            android:textOff="@string/app"
+                            android:textOn="@string/sys"
+                            android:textSize="14.0sp"
+                            android:thumbTint="#ff7cc4fa"
+                            android:trackTint="#ff334155" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1.0dp"
+                            android:layout_marginTop="12.0dp"
+                            android:layout_marginBottom="10.0dp"
+                            android:background="#ff2a3441" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Test Speed Simulator (0-200 km/h)"
+                            android:textColor="#ff9aa7b8"
+                            android:textSize="12.0sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6.0dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:layout_width="38.0dp"
+                                android:layout_height="32.0dp"
+                                android:gravity="center"
+                                android:insetTop="0.0dp"
+                                android:insetBottom="0.0dp"
+                                android:minWidth="0.0dp"
+                                android:minHeight="0.0dp"
+                                android:onClick="onStepClick"
+                                android:padding="0.0dp"
+                                android:tag="speed:-10"
+                                android:text="-"
+                                android:textColor="#ffd6e9ff"
+                                android:textSize="16.0sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="#ff243244"
+                                app:cornerRadius="16.0dp" />
+
+                            <SeekBar
+                                android:id="@id/speedBar"
+                                android:layout_width="0.0dp"
+                                android:layout_height="30.0dp"
+                                android:layout_marginStart="6.0dp"
+                                android:layout_marginEnd="6.0dp"
+                                android:layout_weight="1.0"
+                                android:max="200"
+                                android:min="0"
+                                android:progress="0"
+                                android:progressBackgroundTint="#ff334155"
+                                android:progressTint="#ff7cc4fa"
+                                android:thumbTint="#ff7cc4fa" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:layout_width="38.0dp"
+                                android:layout_height="32.0dp"
+                                android:gravity="center"
+                                android:insetTop="0.0dp"
+                                android:insetBottom="0.0dp"
+                                android:minWidth="0.0dp"
+                                android:minHeight="0.0dp"
+                                android:onClick="onStepClick"
+                                android:padding="0.0dp"
+                                android:tag="speed:10"
+                                android:text="+"
+                                android:textColor="#ffd6e9ff"
+                                android:textSize="16.0sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="#ff243244"
+                                app:cornerRadius="16.0dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
